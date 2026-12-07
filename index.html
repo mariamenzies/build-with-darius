@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ideas">
+<meta name="theme-color" content="#0B0D14">
+<title>Build with Darius, ideas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script src="config.js"></script>
+<style>
+:root{--bg:#0B0D14;--card:#15171F;--surface:#2A2E3C;--ink:#F3F4F8;--soft:#A9AEBE;--muted:#6B7182;--blue:#5B6CFF;--cyan:#00C2FF;--orange:#FF6A2B;
+  --accent:linear-gradient(90deg,#5B6CFF,#00C2FF)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif}
+body{min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 30px);
+  background:radial-gradient(120% 60% at 100% 0%,rgba(30,42,138,.55),transparent 60%),var(--bg)}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1E2A8A,#5B6CFF);display:grid;place-items:center;font-weight:800;position:relative}
+.logo:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--orange);right:7px;bottom:8px}
+.brand{font-size:15px}.brand b{font-weight:700}.brand small{display:block;color:var(--muted);font-size:11.5px}
+.status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--soft);background:var(--card);border:1px solid var(--surface);
+  padding:6px 10px;border-radius:99px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}.dot.ok{background:#5BC39A}.dot.wait{background:var(--orange)}
+h1{font-weight:300;font-size:30px;margin:4px 0 14px;letter-spacing:-.4px}
+.box{position:relative;background:var(--card);border:1px solid var(--surface);border-radius:18px;padding:16px 16px 54px}
+textarea{width:100%;min-height:150px;border:0;outline:0;resize:none;background:transparent;color:var(--ink);font:inherit;font-size:18px;line-height:1.45}
+textarea::placeholder{color:var(--muted)}
+.mic{position:absolute;right:12px;bottom:10px;width:46px;height:46px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:20px}
+.mic.on{background:var(--orange);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,106,43,.15)}}
+.hint{position:absolute;left:16px;bottom:16px;color:var(--muted);font-size:12px}
+.label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--soft);margin:20px 0 9px;font-weight:600}
+.label span{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--surface);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 14px;font:inherit;font-size:14px}
+.chip.on{background:var(--accent);border-color:transparent;font-weight:600}
+.chip.make.on{background:var(--orange)}
+.save{margin-top:22px;width:100%;height:56px;border:0;border-radius:16px;background:var(--accent);color:#fff;font:inherit;font-size:17px;font-weight:700;
+  box-shadow:0 10px 30px rgba(91,108,255,.35)}
+.save:disabled{opacity:.4;box-shadow:none}
+.recent{margin-top:30px}
+.item{background:var(--card);border:1px solid var(--surface);border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.item .t{font-size:15px;font-weight:600}.item .m{font-size:12px;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;font-size:10.5px;color:var(--orange);border:1px solid rgba(255,106,43,.4);border-radius:99px;padding:1px 7px;margin:5px 4px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:12px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:9}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:8}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 24px);border-top:1px solid var(--surface)}
+.panel h2{margin:0 0 6px;font-weight:400;font-size:22px}.panel p{color:var(--soft);font-size:14px;margin:0 0 14px}
+.panel input{width:100%;height:48px;border-radius:12px;border:1px solid var(--surface);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit}
+.panel .row{display:flex;gap:10px;margin-top:14px}.panel .row button{flex:1;height:48px;border-radius:12px;border:0;font:inherit;font-weight:600}
+.ghost{background:var(--surface);color:var(--ink)}.go{background:var(--accent);color:#fff}
+.err{color:var(--orange);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">D</div>
+  <div class="brand">build with <b>darius</b><small>ideas, from anywhere</small></div>
+  <button class="status" id="status" onclick="openSheet()"><i class="dot" id="dot"></i><span id="stxt">…</span></button>
+</header>
+
+<h1>What's the idea?</h1>
+<div class="box">
+  <textarea id="idea" placeholder="Say it or type it. First line is the title."></textarea>
+  <span class="hint" id="hint">Tap the mic, or the mic on your keyboard</span>
+  <button class="mic" id="mic" aria-label="Speak">🎙</button>
+</div>
+
+<div class="label">Where it goes</div>
+<div class="chips" id="where"></div>
+
+<div class="label">Also turn it into <span>Claude writes each one on the Mac</span></div>
+<div class="chips" id="make"></div>
+
+<button class="save" id="save" disabled>Save idea</button>
+
+<div class="recent">
+  <div class="label">Latest ideas</div>
+  <div id="list"></div>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+"use strict";
+/* Build with Darius, phone capture. Same cards as the Mac app (Sources/Studio/Services/Sync.swift): every idea is a
+   full card sent with cl_patch_item. Ideas made before sharing is switched on wait on this phone and go up later.
+   "Also turn it into" sets reworkInto; the Mac's Claude writes one new card per format (Store.runPendingReworks). */
+const CFG = window.BWD || {url:"", publishable:""};
+const LIVE = !!(CFG.url && CFG.publishable);
+const WHERE = [["instagram","Instagram","reel"],["tiktok","TikTok","video"],["youtube","YouTube","video"],["linkedin","LinkedIn","text"],["newsletter","Newsletter","text"]];
+const MAKE = [["carousel","Carousel"],["reel","Reel"],["substack","Substack"],["linkedin","LinkedIn post"]];
+const S = {
+  key: localStorage.getItem("bwd_key"), me: JSON.parse(localStorage.getItem("bwd_me") || "null"),
+  queue: JSON.parse(localStorage.getItem("bwd_queue") || "[]"), items: JSON.parse(localStorage.getItem("bwd_items") || "[]"),
+  where: localStorage.getItem("bwd_where") || "instagram", make: new Set(), problem: null
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now = () => new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c === "x" ? r : (r&3|8)).toString(16); })).toUpperCase();
+const persist = () => { localStorage.setItem("bwd_queue", JSON.stringify(S.queue)); localStorage.setItem("bwd_items", JSON.stringify(S.items.slice(0, 40))); };
+function toast(t){ const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+
+async function api(path, body, key = S.key) {
+  const r = await fetch(`${CFG.url}/${path}`, {method: body ? "POST" : "GET",
+    headers: {apikey: CFG.publishable, "x-cl-key": key, "Content-Type": "application/json"}, body: body ? JSON.stringify(body) : undefined});
+  const txt = await r.text();
+  if (!r.ok) throw new Error(`server ${r.status}`);
+  return txt ? JSON.parse(txt) : null;
+}
+
+function newCard(text) {
+  const lines = text.trim().split("\n"), t = now();
+  const w = WHERE.find(x => x[0] === S.where) || WHERE[0];
+  return {id: uuid(), title: lines[0].slice(0, 120), hook: "", account: w[0], format: w[2], stage: "idea", script: "", shots: [], caption: "",
+    location: "", outfit: "", pillar: "", notes: lines.slice(1).join("\n").trim(), source: "manual", sourceText: "From the phone: " + text.trim(),
+    createdBy: S.me?.name || "Darius", createdAt: t, updatedAt: t, stageChangedAt: t, lightVersion: "", postedLight: false,
+    link: "", thumbFile: "", linkAuthor: "", linkLoading: false, editFile: "", approvedAt: null, changesRequested: false,
+    reworkInto: [...S.make], reworkedFrom: ""};
+}
+
+async function flush() {
+  if (!LIVE || !S.key || !S.queue.length) return render();
+  const left = [];
+  for (const c of S.queue) {
+    try { await api("rest/v1/rpc/cl_patch_item", {p_id: c.id, p_patch: c, p_deleted: false}); }
+    catch (e) { left.push(c); S.problem = "offline"; }
+  }
+  S.queue = left; if (!left.length) S.problem = null; persist(); render();
+}
+
+async function pull() {
+  if (!LIVE || !S.key) return render();
+  try {
+    const rows = await api("rest/v1/cl_items?select=id,data,deleted&deleted=eq.false&order=updated_at.desc&limit=60");
+    S.items = rows.map(r => Object.assign(r.data || {}, {id: r.id.toUpperCase()}))
+      .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).slice(0, 25);
+    S.problem = null;
+  } catch (e) { S.problem = "offline"; }
+  persist(); render();
+}
+
+function save() {
+  const text = $("idea").value.trim(); if (!text) return;
+  const c = newCard(text);
+  S.queue.push(c); S.items.unshift(c);
+  $("idea").value = ""; S.make.clear(); persist(); render();
+  toast(c.reworkInto.length ? `Saved. Claude will turn it into ${c.reworkInto.length} more` : "Saved to Ideas");
+  flush();
+}
+
+function render() {
+  $("where").innerHTML = WHERE.map(([id, n]) => `<button class="chip ${S.where === id ? "on" : ""}" onclick="S.where='${id}';localStorage.setItem('bwd_where','${id}');render()">${n}</button>`).join("");
+  $("make").innerHTML = MAKE.map(([id, n]) => `<button class="chip make ${S.make.has(id) ? "on" : ""}" onclick="S.make.has('${id}')?S.make.delete('${id}'):S.make.add('${id}');render()">${n}</button>`).join("");
+  $("save").disabled = !$("idea").value.trim();
+  const waiting = S.queue.length;
+  const ok = LIVE && S.key && !S.problem && !waiting;
+  $("dot").className = "dot " + (ok ? "ok" : waiting ? "wait" : "");
+  $("stxt").textContent = ok ? "In sync" : waiting ? `${waiting} waiting to go up` : (LIVE && S.key ? "Offline" : "Saved on this phone");
+  const names = Object.fromEntries(MAKE);
+  $("list").innerHTML = S.items.length ? S.items.slice(0, 15).map(it => `<div class="item"><div class="t">${esc(it.title)}</div>
+    <div class="m">${esc((WHERE.find(w => w[0] === it.account) || [0, it.account])[1])}${it.createdBy ? " · by " + esc(it.createdBy) : ""}${S.queue.some(q => q.id === it.id) ? " · waiting" : ""}</div>
+    ${(it.reworkInto || []).map(m => `<span class="tag">→ ${esc(names[m] || m)}</span>`).join("")}</div>`).join("")
+    : `<div class="item"><div class="m">Your ideas show up here.</div></div>`;
+}
+
+function openSheet() {
+  const p = $("panel");
+  if (!LIVE) {
+    p.innerHTML = `<h2>Saved on this phone for now</h2><p>Every idea you save waits here safely. When shared editing is switched on, paste your code once and they all go straight into the library on the Mac.</p><div class="row"><button class="ghost" onclick="closeSheet()">Got it</button></div>`;
+  } else if (S.key) {
+    p.innerHTML = `<h2>Connected${S.me ? ", " + esc(S.me.name) : ""}</h2><p>Ideas go straight into the Build with Darius library.</p><div class="row"><button class="ghost" onclick="leave()">Disconnect</button><button class="go" onclick="closeSheet()">Done</button></div>`;
+  } else {
+    p.innerHTML = `<h2>Connect this phone</h2><p>Paste your invite code. It starts with BWD-.</p><input id="code" placeholder="BWD-…" autocomplete="off" autocapitalize="off"><div class="err" id="err"></div><div class="row"><button class="ghost" onclick="closeSheet()">Later</button><button class="go" onclick="join()">Connect</button></div>`;
+  }
+  $("sheet").classList.add("open");
+}
+function closeSheet(){ $("sheet").classList.remove("open"); }
+async function join() {
+  let k = $("code").value.trim();
+  if (/^MAIKA-/i.test(k)) { $("err").textContent = "That is a MĀIKA code. This needs a BWD- code."; return; }
+  k = k.replace(/^BWD-/i, "");
+  if (k.length < 32) { $("err").textContent = "That code looks too short. Paste the whole thing."; return; }
+  try {
+    const who = await api("rest/v1/rpc/cl_whoami", {}, k);
+    S.key = k; S.me = who; localStorage.setItem("bwd_key", k); localStorage.setItem("bwd_me", JSON.stringify(who));
+    closeSheet(); toast("Connected"); await flush(); await pull();
+  } catch (e) { $("err").textContent = "That code didn't work. Ask for a new one."; }
+}
+function leave(){ localStorage.removeItem("bwd_key"); localStorage.removeItem("bwd_me"); S.key = null; S.me = null; closeSheet(); render(); }
+
+// Speaking: the browser's own speech recognition where it exists; otherwise the keyboard's mic works in the box.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+$("mic").onclick = () => {
+  if (!SR) { $("idea").focus(); toast("Tap the mic on your keyboard"); return; }
+  if (rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
+  const base = $("idea").value ? $("idea").value.trimEnd() + " " : "";
+  rec.onresult = e => { let t = ""; for (const r of e.results) t += r[0].transcript; $("idea").value = base + t; render(); };
+  rec.onend = () => { rec = null; $("mic").classList.remove("on"); $("hint").textContent = "Tap the mic, or the mic on your keyboard"; };
+  rec.start(); $("mic").classList.add("on"); $("hint").textContent = "Listening… tap to stop";
+};
+$("idea").addEventListener("input", render);
+$("save").onclick = save;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { flush(); pull(); } });
+render(); flush().then(pull);
+</script>
+</body>
+</html>
